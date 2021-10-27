@@ -1,8 +1,8 @@
-**Before attempting to run the espresso tests, ensure the device is setup correctly and is able to successfully run the Story Producer application.**
+**The following instructions are geared towards running the Espresso tests from Android Studio using the Story Producer 3.0.6 GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.0.6.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have only been tested on the Android Studio Emulators.**
 
-## Device Setup
-**This is required to make the tests successfully pass.**
-> **Why is this necessary?** The Espresso tests rely on the presence of the "Lost Coin" and other story templates as a sample with which to exercise the features of the app. The Espresso Tests also require the workspace to have been set up, but Espresso is not capable interacting with the operating system's file picker, so the WorkspaceSetter class uses UIAutomator to select the workspace.
+## Emulator/Device Setup
+**Testing Overview**
+> The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the app. This setup is done before the execution of Espresso tests and the name and location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then starts the Espresso tests. Android Studio downloads the Espresso tests & Story Producer application and then starts the Espresso tests.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
 
 To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg).
 
