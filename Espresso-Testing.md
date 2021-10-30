@@ -1,12 +1,30 @@
-**The following instructions are geared towards running the Espresso tests from Android Studio using the Story Producer 3.0.6 GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.0.6.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have only been tested on the Android Studio Emulators.**
+
+***
+## 10/28/2021 - (D. Hensley) PR #594 Espresso test fail for Android 10 and 11.
+The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.
+***
 
 ## Emulator/Device Setup
 **Testing Overview**
-> The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the app. This setup is done before the execution of Espresso tests and the name and location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then starts the Espresso tests. Android Studio downloads the Espresso tests & Story Producer application and then starts the Espresso tests.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
 
-To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg).
+The following instructions are geared towards running the Espresso tests from Android Studio using Story Producer from the sillsdev/StoryProducer GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have been tested on the following Android Studio Emulators:
+* Android 8, Android Studio Emulator, Pixel 3
+* Android 9, Android Studio Emulator, Pixel 2
+* Android 10, Android Studio Emulator, Pixel 4
+* Android 11, Android Studio Emulator, Pixel 4
 
-The Espresso tests make a couple of assumptions about the state of the emulator/device that they run on. In order for the tests to pass, you must do the following:
+
+The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the Story Producer application. This setup is done before the execution of Espresso tests and the name/location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then starts the Espresso tests. Android Studio downloads the Espresso tests & the Story Producer application and then starts the Espresso tests.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
+
+The following tip may or may not be needed depending on your platform (it was not needed during Issue #594 testing). **TIP:** _"To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg)."_
+
+**Testing Setup**
+* Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
+* Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.
+
+
+
+
 1. Create a directory on the phone to act as the Story Producer workspace. The path needs to match the "pathToWorkspaceDirectory" constant defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
 2. Create a directory on the phone to store resource files that the Espresso tests use. The path needs to match the "pathToEspressoResourceDirectory" value defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
 3. Copy each of the corresponding story templates into the espresso resource directory (created in step #2).
