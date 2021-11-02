@@ -1,10 +1,10 @@
 
 ***
-## 10/28/2021 - (D. Hensley) PR #594 Espresso test fail for Android 10 and 11.
+# 10/28/2021 - PR #594 Espresso test fail for Android 10 and 11.
 The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.
 ***
 
-**Espresso Test Overview**
+## Espresso Testing Overview
 
 The following instructions are geared towards running the Espresso tests from Android Studio using Story Producer from the sillsdev/StoryProducer GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have been tested on the following Android Studio Emulators:
 * Android 8, Android Studio Emulator, Pixel 3
@@ -13,22 +13,22 @@ The following instructions are geared towards running the Espresso tests from An
 * Android 11, Android Studio Emulator, Pixel 4
 * Android 12, Android Studio Emulator, Pixel 4
 
-The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the Story Producer application. This setup is done before the execution of Espresso tests and the name/location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then starts the Espresso tests. Android Studio downloads the Espresso tests & the Story Producer application and then starts the Espresso tests.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
+The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the Story Producer application. This setup is done before the execution of Espresso tests and the name/location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then selects run Expresso tests from Android Studio. Android Studio downloads the Espresso tests & the Story Producer application and then starts the Espresso tests on the emulator.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
 
-The following tip may or may not be needed depending on your platform (it was not needed during Issue #594 testing). **TIP:** _"To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg)."_
+The following tip may or may not be needed depending on your platform. **TIP:** _"To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg)."_
 
-**Espresso Test Setup**
+## Espresso Testing Setup
 * Ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.
 * Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
 * Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.  The template is found in the repository in https://github.com/sillsdev/StoryProducer/tree/develop/app/EspressoTestData.
 
-**The Espresso test setup should look similar to this:**
+**The Espresso testing setup should look similar to this:**
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
 " alt="Directory & File Testing Setup " width="300"/>
 
-**Espresso Test Execution And Results**
-* Using Android Studio GIT window, navigate to "app/src/androidTest/java/org.sil.storyproducer.androidtest/happypath" and run the "happypath" test by clicking the left mouse button and then selecting run.
+## Espresso Testing Execution And Results
+* Using the Android Studio GIT window, navigate to "app/src/androidTest/java/org.sil.storyproducer.androidtest/happypath" and run the "happypath" test by clicking the left mouse button and then selecting run.
 
 **The test run execution should look similar to this:**
 
@@ -42,33 +42,14 @@ The following tip may or may not be needed depending on your platform (it was no
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
 " alt="Test Results " width="300"/>
 
+## Porting The Espresso Tests To Other Emulators and Android Hardware
+* The Espresso tests simulate user inputs.  One of the first set of inputs from the Espresso tests is to select a path were the Story Producer Application's workspace resides on the emulator or hardware.  There is a component of the workspace path that is often different in any emulator or phone hardware.  This component is defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\WorkspaceSetter.kt` and is called the INTERNAL_STORAGE_BUTTON_TEXT.  To add a new phone or emulator, the INTERNAL_STORAGE_BUTTON_TEXT may have to be updated.  Check the following field on your device and compare it to the existing supported INTERNAL_STORAGE_BUTTON_TEXT strings in WorkspaceSetter.kt.
 
+**Example of the INTERNAL_STORAGE_BUTTON_TEXT value:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png
-" alt="Directory & File setup " width="300"/>
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png" alt="Update internal storage button text" width="300"/>
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-EditConfiguration.png
-" alt="Directory & File setup " width="300"/>
-
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png
-" alt="Directory & File setup " width="300"/>
-
-
-
-
-
-1. Create a directory on the phone to act as the Story Producer workspace. The path needs to match the "pathToWorkspaceDirectory" constant defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
-2. Create a directory on the phone to store resource files that the Espresso tests use. The path needs to match the "pathToEspressoResourceDirectory" value defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
-3. Copy each of the corresponding story templates into the espresso resource directory (created in step #2).
-> These story template names can be found in the `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\base\*Base` classes.
-> The name of the story template must match the "nameOfTestStory" parameter.
-> There can be multiple cases here because Espresso will need to test: photos, videos, and bloom templates.
-4. Copy an .mp4 video file (the particular length or content doesn't matter) into the espresso resource directory (created in step #2).
-> The name of the .mp4 file needs to match the "nameOfSampleExportVideo" value defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\base\*Base` classes.
-5. Update `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\WorkspaceSetter.kt` INTERNAL_STORAGE_BUTTON_TEXT value
-> Android has different versions that change the Internal Storage name. Story Producer needs to be able to determine this value. To change it you need to determine what your device/API specific value is. Here is an example of how to find that.
-<img src="https://github.com/sil-cs/StoryProducer/blob/Wiki_v1/images/Testing/INTERNAL_STORAGE_BUTTON_TEXT.png" alt="Update internal storage button text" width="300"/>
-
+## Using adb to perform test initialization or start the test
 6. Launch your emulator device (or connect a physical one via adb).
 7. Follow the **Command Line** or **Android Studio** testing instructions below.
 
@@ -79,7 +60,7 @@ The following tip may or may not be needed depending on your platform (it was no
 ### Android Studio (Recommended)
 1. Navigate to the 'org.sil.storyproducer.androidtest.happypath' directory in the file picker and right click.
 2. Click on "Debug XXX" or "Run XXX"
-<img src="https://github.com/sil-cs/StoryProducer/blob/Wiki_v1/images/Testing/AndroidRunTests.png" alt="How to run the android tests" width="300"/>
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png" alt="How to run the android tests" width="300"/>
 
 **This will start running all the tests!**
 
@@ -88,7 +69,7 @@ Story Producer has a few different testing methods (ex: videos, photos, bloom). 
 
 In Android Studio this is fairly simple.
 1. Click on the build configurations in the header and click "Edit Configurations"
-<img src="https://github.com/sil-cs/StoryProducer/blob/Wiki_v1/images/Testing/EditConfiguration.png" alt="How to edit configuration" width="300"/>
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-EditConfiguration.png" alt="How to edit configuration" width="300"/>
 
 2. Select or create a new "Android Instrumented Test"
 3. Ensure that the "Test" is set to "All in Package"
