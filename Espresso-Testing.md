@@ -1,7 +1,7 @@
 
 ***
 ## 11/2/2021 - PR #594 Espresso test fail for Android 10/11.
-The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.  These changes impacted the testing setup and the new steps are covered below.
+The Espresso tests were updated for Android 10/11 scoped storage which requires the Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.  These changes impacted the testing setup and the new steps are covered below.
 ***
 
 ## Espresso Testing Overview
