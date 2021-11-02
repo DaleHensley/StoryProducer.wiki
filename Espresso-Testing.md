@@ -1,7 +1,7 @@
 
 ***
-# 10/28/2021 - PR #594 Espresso test fail for Android 10 and 11.
-The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.
+## 11/2/2021 - PR #594 Espresso test fail for Android 10 and 11.
+The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.  This impacted the testing setup and the new steps are covered below.
 ***
 
 ## Espresso Testing Overview
@@ -43,13 +43,18 @@ The following tip may or may not be needed depending on your platform. **TIP:** 
 " alt="Test Results " width="300"/>
 
 ## Porting The Espresso Tests To Other Emulators and Android Hardware
-* The Espresso tests simulate user inputs.  One of the first set of inputs from the Espresso tests is to select a path were the Story Producer Application's workspace resides on the emulator or hardware.  There is a component of the workspace path that is often different in any emulator or phone hardware.  This component is defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\WorkspaceSetter.kt` and is called the INTERNAL_STORAGE_BUTTON_TEXT.  To add a new phone or emulator, the INTERNAL_STORAGE_BUTTON_TEXT may have to be updated.  Check the following field on your device and compare it to the existing supported INTERNAL_STORAGE_BUTTON_TEXT strings in WorkspaceSetter.kt.
+* The Espresso tests simulate user inputs.  One of the first set of inputs from the Espresso tests is to select a path were the Story Producer Application's workspace resides on the emulator or hardware.  There is a component of the workspace path that is often different in any emulator or phone hardware.  This component is defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\WorkspaceSetter.kt` and is called the INTERNAL_STORAGE_BUTTON_TEXT.  The INTERNAL_STORAGE_BUTTON_TEXT may have to be updated if a new emulator or hardware device is added.  Check the following field on your device and compare it to the existing supported INTERNAL_STORAGE_BUTTON_TEXT strings in WorkspaceSetter.kt.
 
 **Example of the INTERNAL_STORAGE_BUTTON_TEXT value:**
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png" alt="Update internal storage button text" width="300"/>
 
-## Using adb to perform test initialization or start the test
+## Using the Android Debug Bridge (adb) to perform test initialization or start the test
+The adb utility is included in the Android Studio delivery and can be used to perform the Espresso testing setup or run the Espresso tests.  
+**Espresso testing setup using adb**
+* Launch your emulator device (or connect a physical one via usb port).
+* Delete the SPWorkspace directory: adb.exe shell rm -rf  sdcard/SPWorkspace
+* Copy the SPWorkspace directory (including bloom file): adb.exe push SPWorkspace /sdcard
 6. Launch your emulator device (or connect a physical one via adb).
 7. Follow the **Command Line** or **Android Studio** testing instructions below.
 
