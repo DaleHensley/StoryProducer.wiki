@@ -3,9 +3,9 @@
 ## 10/28/2021 - (D. Hensley) PR #594 Espresso test fail for Android 10 and 11.
 The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.
 ***
+# Espresso Testing
 
-## Emulator/Device Setup
-**Testing Overview**
+**Espresso Overview**
 
 The following instructions are geared towards running the Espresso tests from Android Studio using Story Producer from the sillsdev/StoryProducer GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have been tested on the following Android Studio Emulators:
 * Android 8, Android Studio Emulator, Pixel 3
@@ -18,12 +18,20 @@ The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coi
 
 The following tip may or may not be needed depending on your platform (it was not needed during Issue #594 testing). **TIP:** _"To ensure the tests run faster and more smoothly it is best to disable all animations (by setting them to 0.0) on the device. A tutorial on how to modify the developer options is found in this [YouTube link](https://www.youtube.com/watch?v=SGUQcauT1Hg)."_
 
-**Testing Setup**
+**Espresso Test Setup**
+* Ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.
 * Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
 * Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.  The template is found in the repository in https://github.com/sillsdev/StoryProducer/tree/develop/app/EspressoTestData.
 
+**The Espresso test setup should look similar to this:**
+
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
-" alt="Directory & File setup " width="300"/>
+" alt="Directory & File Testing Setup " width="300"/>
+
+**Espresso Test Execution**
+* Ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.
+* Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
+* Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.  The template is found in the repository in https://github.com/sillsdev/StoryProducer/tree/develop/app/EspressoTestData.
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-RunningTest.PNG
 " alt="Directory & File setup " width="300"/>
