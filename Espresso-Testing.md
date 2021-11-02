@@ -1,7 +1,7 @@
 
 ***
-## 11/2/2021 - PR #594 Espresso test fail for Android 10 and 11.
-The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.  This impacted the testing setup and the new steps are covered below.
+## 11/2/2021 - PR #594 Espresso test fail for Android 10/11.
+The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.  These changes impacted the testing setup and the new steps are covered below.
 ***
 
 ## Espresso Testing Overview
@@ -50,26 +50,21 @@ The following tip may or may not be needed depending on your platform. **TIP:** 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png" alt="Update internal storage button text" width="300"/>
 
 ## Using the Android Debug Bridge (adb) to perform test initialization or start the test
-The adb utility is included in the Android Studio delivery and can be used to perform the Espresso testing setup or run the Espresso tests.  
-**Espresso testing setup using adb**
-* Launch your emulator device (or connect a physical one via usb port).
-* Delete the SPWorkspace directory: adb.exe shell rm -rf  sdcard/SPWorkspace
-* Copy the SPWorkspace directory (including bloom file): adb.exe push SPWorkspace /sdcard
-6. Launch your emulator device (or connect a physical one via adb).
-7. Follow the **Command Line** or **Android Studio** testing instructions below.
+The adb utility is included in the Android Studio delivery and can be used to perform the Espresso testing setup or run the Espresso tests. Place adb in the execution path of the workstation shell that is used. 
+** Execute Espresso testing setup using adb**
+* Launch your emulator device or connect a physical device via usb port.
+* Launch a shell (e.g. Windows Power shell) on your workstation for execution of adb commands.
+* Delete the SPWorkspace directory on the device: adb.exe shell rm -rf  sdcard/SPWorkspace
+* Copy the SPWorkspace directory from the workstation to the device (including bloom file): adb.exe push SPWorkspace /sdcard
 
-### Command Line (Optional)
-1. Run `./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:installDebug :app:installDebugAndroidTest` from the root directory of the repository.
-2. Run `adb shell am instrument -w -e debug false -e package 'org.sil.storyproducer.androidtest.runfirst' org.sil.storyproducer.test/androidx.test.runner.AndroidJUnitRunner` from the root directory of the repository. (Note that the folder containing ADB must be in your path for this command to work.)
+** Run Espresso tests using adb (not tested on current baseline) **
+* Launch your emulator device or connect a physical device via usb port.
+* Launch a shell (e.g. Windows Power shell) on your workstation for execution of adb commands.
+* Perform Espresso testing setup
+* Run `./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:installDebug :app:installDebugAndroidTest` from the root directory of the repository.
+* Run `adb shell am instrument -w -e debug false -e package 'org.sil.storyproducer.androidtest.runfirst' org.sil.storyproducer.test/androidx.test.runner.AndroidJUnitRunner` from the root directory of the repository.
 
-### Android Studio (Recommended)
-1. Navigate to the 'org.sil.storyproducer.androidtest.happypath' directory in the file picker and right click.
-2. Click on "Debug XXX" or "Run XXX"
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png" alt="How to run the android tests" width="300"/>
-
-**This will start running all the tests!**
-
-### Android Studio Test Configurations
+## Android Studio Test Configurations
 Story Producer has a few different testing methods (ex: videos, photos, bloom). Each of these tests are annotated with @PhotoTest, @VideoTest, @BloomTest. Because of these annotations we are able to specify which type of test we want to run!
 
 In Android Studio this is fairly simple.
