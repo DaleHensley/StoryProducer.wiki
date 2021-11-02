@@ -3,9 +3,8 @@
 ## 10/28/2021 - (D. Hensley) PR #594 Espresso test fail for Android 10 and 11.
 The Espresso tests were updated for Android 10/11 scoped storage which requires an Application (Story Producer) to ask the user for permissions to access files on external storage.  For PR #594, the Espresso tests were restructure to eliminate deleting and copying directories during test initialization and between test cleanup.
 ***
-# Espresso Testing
 
-**Espresso Overview**
+**Espresso Test Overview**
 
 The following instructions are geared towards running the Espresso tests from Android Studio using Story Producer from the sillsdev/StoryProducer GIT baseline.  This allows the greatest flexibility in selecting an Android version and device. Before attempting to run the Espresso tests, ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.  Before running the Espresso tests, ensure the Story Producer application is configured and running on one of the Android Studio's emulators. The Espresso tests have been tested on the following Android Studio Emulators:
 * Android 8, Android Studio Emulator, Pixel 3
@@ -36,12 +35,13 @@ The following tip may or may not be needed depending on your platform (it was no
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-RunningTest.PNG
 " alt="Test Run Execution " width="300"/>
 
-* Android studio will perform a gradle build and then download the Story Producer Application along with the Espresso test into the Android Studio Emulator.  Execution commences and will display the a "Run" status which shows the test results.
+* Android studio will perform a gradle build and then download the Story Producer Application along with the Espresso tests into the Android Studio Emulator.  Execution commences and Android Studio will display a "Run" sub window which shows the test results.
 
 **The test results should look similar to this:**
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
 " alt="Test Results " width="300"/>
+
 
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png
@@ -53,8 +53,7 @@ The following tip may or may not be needed depending on your platform (it was no
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png
 " alt="Directory & File setup " width="300"/>
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestingDiagram2.png
-" alt="Directory & File setup " width="300"/>
+
 
 
 
@@ -108,4 +107,4 @@ In Android Studio this is fairly simple.
 **This section will talk about the current structure of the testing to provide aid in creating new tests and maintaining current ones.**
 So far, all Espresso tests have been manually written. This has allowed more flexibility since we can reuse sections of code. As of the Film Producer branch, the Espresso testing structure was re-written with a level of abstraction (similar to the abstraction needed to implement Film Producer). This abstraction for the testing allows the tests to be run multiple times for Photos, Videos, and .Bloom templates. Without the abstraction we would have to maintain separate testings for each type. This instead allows tests to be written one time and then specified to be run on the Photo, Video, etc. test.
 
-![Testing Diagram outlining the class structure](https://github.com/sillsdev/StoryProducer/blob/develop/app/src/androidTest/java/org/sil/storyproducer/androidtest/TestingDiagram2.png)
+![Testing Diagram outlining the class structure](https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestingDiagram2.png)
