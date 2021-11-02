@@ -12,7 +12,7 @@ The following instructions are geared towards running the Espresso tests from An
 * Android 9, Android Studio Emulator, Pixel 2
 * Android 10, Android Studio Emulator, Pixel 4
 * Android 11, Android Studio Emulator, Pixel 4
-
+* Android 12, Android Studio Emulator, Pixel 4
 
 The Espresso tests rely on the presence of a story template (e.g.: "002 Lost Coin.bloom") with which to exercise the features of the Story Producer application. This setup is done before the execution of Espresso tests and the name/location of the story template is currently hard coded into the Espresso tests. The test conductor installs the story template into the Espresso expected location and then starts the Espresso tests. Android Studio downloads the Espresso tests & the Story Producer application and then starts the Espresso tests.  Espresso acts as a user telling Story Producer where the template is located, Story Producer processes the story template file and then Espresso executes the tests by performing selections, button click, typing text, etc. Between each Espresso test, Espresso routines clean out any user files that were created from the previous test. During the testing, Android studio keeps a running tally of the test that have been run and the results.  
 
@@ -20,9 +20,31 @@ The following tip may or may not be needed depending on your platform (it was no
 
 **Testing Setup**
 * Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
-* Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.
+* Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.  The template is found in the repository in https://github.com/sillsdev/StoryProducer/tree/develop/app/EspressoTestData.
 
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
+" alt="Directory & File setup " width="300"/>
 
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-RunningTest.PNG
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AddingAnnotation.png
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-EditConfiguration.png
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestingDiagram2.png
+" alt="Directory & File setup " width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
+" alt="Directory & File setup " width="300"/>
 
 
 1. Create a directory on the phone to act as the Story Producer workspace. The path needs to match the "pathToWorkspaceDirectory" constant defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
