@@ -28,16 +28,21 @@ The following tip may or may not be needed depending on your platform (it was no
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
 " alt="Directory & File Testing Setup " width="300"/>
 
-**Espresso Test Execution**
-* Ensure the following minimum version of software is installed: Android Studio 4.2.2 and Story Producer 3.1.
-* Using Android Studio's "Device File Explorer", create a directory on the phone named /sdcard/SPWorkspace. If SPWorkspace already exists, make sure it is empty. 
-* Using Android Studio's "Device File Explorer", upload the Story Producer template "002 Lost Coin.bloom" file into SPWorkspace.  The template is found in the repository in https://github.com/sillsdev/StoryProducer/tree/develop/app/EspressoTestData.
+**Espresso Test Execution And Results**
+* Using Android Studio GIT window, navigate to "app/src/androidTest/java/org.sil.storyproducer.androidtest/happypath" and run the "happypath" test by clicking the left mouse button and then selecting run.
+
+**The test run execution should look similar to this:**
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-RunningTest.PNG
-" alt="Directory & File setup " width="300"/>
+" alt="Test Run Execution " width="300"/>
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AddingAnnotation.png
-" alt="Directory & File setup " width="300"/>
+* Android studio will perform a gradle build and then download the Story Producer Application along with the Espresso test into the Android Studio Emulator.  Execution commences and will display the a "Run" status which shows the test results.
+
+**The test results should look similar to this:**
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
+" alt="Test Results " width="300"/>
+
 
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AndroidRunVideoTests.png
 " alt="Directory & File setup " width="300"/>
@@ -51,8 +56,6 @@ The following tip may or may not be needed depending on your platform (it was no
 <img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestingDiagram2.png
 " alt="Directory & File setup " width="300"/>
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
-" alt="Directory & File setup " width="300"/>
 
 
 1. Create a directory on the phone to act as the Story Producer workspace. The path needs to match the "pathToWorkspaceDirectory" constant defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\utilities\Constants.kt`
@@ -92,7 +95,9 @@ In Android Studio this is fairly simple.
 3. Ensure that the "Test" is set to "All in Package"
 4. Ensure the Package is set to 'org.sil.storyproducer.androidtest.happypath'
 5. Click on the "Instrumentation arguments" button.
-<img src="https://github.com/sil-cs/StoryProducer/blob/Wiki_v1/images/Testing/AddingAnnotation.png" alt="How to add the annotation" width="300"/>
+
+<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AddingAnnotation.png
+" alt="How to add the annotation" width="300"/>
 
 6. Add a new entry:
 >Name='annotation'
