@@ -24,8 +24,7 @@ The following tip may be needed depending on your platform. **TIP:** _"To ensure
 
 **The Espresso testing setup should look similar to this:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
-" alt="Directory & File Testing Setup " width="300"/>
+[[Images/Espresso-SetupDirListing.PNG]]
 
 ## Espresso Testing Execution And Results
 * Using the Android Studio GIT window, navigate to "app/src/androidTest/java/org.sil.storyproducer.androidtest/happypath" and run the "happypath" test by clicking the right mouse button and then selecting run.
